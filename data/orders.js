@@ -11,6 +11,7 @@ function addOrder(fields) {
     name: fields.name,
     email: fields.email,
     phone: fields.phone,
+    contactDate: fields.date || '',
     topic: fields.topic,
     product: fields.product,
     comment: fields.comment || ''

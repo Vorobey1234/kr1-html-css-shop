@@ -25,6 +25,7 @@
 </aside>
 <section class="catalog-products" aria-labelledby="catalog-products-title">
 <h1 class="catalog-products__title" id="catalog-products-title">Каталог товаров</h1>
+<p class="catalog-products__text">Выберите товар и ознакомьтесь с его описанием и стоимостью.</p>
 <p class="catalog-products__text">Найдено товаров: <%= products.length %>. Фильтры применяются на сервере.</p>
 <% if (products.length === 0) { %>
 <p class="catalog-products__text">По выбранным фильтрам товары не найдены. Измените условия поиска.</p>
@@ -37,11 +38,12 @@
 <p class="product-card__price">Цена: <%= product.price %> руб.</p>
 <div class="product-card__actions">
 <a class="button button--secondary product-card__button" href="/products/<%= product.id %>">Подробнее</a>
-<a class="button button--primary product-card__button" href="/order?product=<%= product.id %>">Заказать</a>
+<button class="button button--primary product-card__button" type="button" data-product="<%= product.name %>">Заказать</button>
 </div>
 </article>
 <% }) %>
 </div>
 </section>
 </section>
+<%- include('partials/order-dialog') %>
 <%- include('partials/footer') %>

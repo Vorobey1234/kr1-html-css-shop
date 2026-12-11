@@ -20,10 +20,35 @@ app.use((req, res, next) => {
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: false }));
+app.use(express.json());
 
 const TOPICS = ['product', 'consultation', 'delivery'];
 const PHONE_PATTERN = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validateOrder(body) {
+  const values = {
+    name: (body.name || '').trim(),
+    email: (body.email || '').trim(),
+    phone: (body.phone || '').trim(),
+    date: (body.date || '').trim(),
+    topic: body.topic || '',
+    product: body.product || '',
+    comment: (body.comment || '').trim()
+  };
+
+  const errors = {};
+  if (values.name.length < 2) errors.name = 'Укажите имя (минимум 2 символа).';
+  if (!EMAIL_PATTERN.test(values.email)) errors.email = 'Укажите корректный e-mail.';
+  if (!PHONE_PATTERN.test(values.phone)) errors.phone = 'Формат: +7 (900) 000-00-00.';
+  if (!TOPICS.includes(values.topic)) errors.topic = 'Выберите тему заявки.';
+  if (!products.some((product) => product.name === values.product)) {
+    errors.product = 'Выберите товар.';
+  }
+  if (!body.agreement) errors.agreement = 'Требуется согласие на обработку данных.';
+
+  return { values, errors };
+}
 
 // Главная страница.
 app.get('/', (req, res) => {
@@ -88,24 +113,7 @@ app.get('/order', (req, res) => {
 
 // Обработка заявки: валидация и сохранение на сервере (перенос из js/main.js).
 app.post('/order', (req, res) => {
-  const values = {
-    name: (req.body.name || '').trim(),
-    email: (req.body.email || '').trim(),
-    phone: (req.body.phone || '').trim(),
-    topic: req.body.topic || '',
-    product: req.body.product || '',
-    comment: (req.body.comment || '').trim()
-  };
-
-  const errors = {};
-  if (values.name.length < 2) errors.name = 'Укажите имя (минимум 2 символа).';
-  if (!EMAIL_PATTERN.test(values.email)) errors.email = 'Укажите корректный e-mail.';
-  if (!PHONE_PATTERN.test(values.phone)) errors.phone = 'Формат: +7 (900) 000-00-00.';
-  if (!TOPICS.includes(values.topic)) errors.topic = 'Выберите тему заявки.';
-  if (!products.some((product) => product.name === values.product)) {
-    errors.product = 'Выберите товар.';
-  }
-  if (!req.body.agreement) errors.agreement = 'Требуется согласие на обработку данных.';
+  const { values, errors } = validateOrder(req.body);
 
   if (Object.keys(errors).length > 0) {
     res.status(422).render('order', {
@@ -125,6 +133,19 @@ app.post('/order', (req, res) => {
     title: 'Заявка отправлена — Учебный интернет-магазин',
     order
   });
+});
+
+// Тот же обработчик для модального окна на главной и в каталоге.
+app.post('/api/order', (req, res) => {
+  const { values, errors } = validateOrder(req.body);
+
+  if (Object.keys(errors).length > 0) {
+    res.status(422).json({ ok: false, errors });
+    return;
+  }
+
+  const order = addOrder(values);
+  res.json({ ok: true, order });
 });
 
 // Контакты.
