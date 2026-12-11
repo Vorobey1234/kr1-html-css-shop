@@ -1,0 +1,41 @@
+<%- include('partials/header', { active, title }) %>
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+<a class="breadcrumbs__link" href="/">Главная</a>
+<span class="breadcrumbs__current" aria-current="page">Список заявок</span>
+</nav>
+<section class="page-intro">
+<h1 class="page-intro__title">Заявки</h1>
+<p class="page-intro__text">Все заявки, отправленные через форму. Данные хранятся на сервере в оперативной памяти.</p>
+</section>
+<% if (orders.length === 0) { %>
+<p class="catalog-products__text">Заявок пока нет. Отправьте первую через форму оформления.</p>
+<% } else { %>
+<table class="product-table">
+<caption class="product-table__caption">Отправленные заявки: <%= orders.length %></caption>
+<thead>
+<tr>
+<th class="product-table__cell product-table__cell--heading" scope="col">№</th>
+<th class="product-table__cell product-table__cell--heading" scope="col">Дата</th>
+<th class="product-table__cell product-table__cell--heading" scope="col">Имя</th>
+<th class="product-table__cell product-table__cell--heading" scope="col">E-mail</th>
+<th class="product-table__cell product-table__cell--heading" scope="col">Телефон</th>
+<th class="product-table__cell product-table__cell--heading" scope="col">Тема</th>
+<th class="product-table__cell product-table__cell--heading" scope="col">Товар</th>
+</tr>
+</thead>
+<tbody>
+<% orders.forEach(function (order) { %>
+<tr>
+<td class="product-table__cell"><%= order.number %></td>
+<td class="product-table__cell"><%= order.createdAt %></td>
+<td class="product-table__cell"><%= order.name %></td>
+<td class="product-table__cell"><%= order.email %></td>
+<td class="product-table__cell"><%= order.phone %></td>
+<td class="product-table__cell"><%= order.topic %></td>
+<td class="product-table__cell"><%= order.product %></td>
+</tr>
+<% }) %>
+</tbody>
+</table>
+<% } %>
+<%- include('partials/footer') %>

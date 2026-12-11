@@ -1,0 +1,14 @@
+{
+  "name": "kr1-html-css-shop",
+  "version": "1.0.0",
+  "description": "Учебный интернет-магазин: версия сайта на Express.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

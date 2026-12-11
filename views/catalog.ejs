@@ -1,0 +1,47 @@
+<%- include('partials/header', { active, title }) %>
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+<a class="breadcrumbs__link" href="/">Главная</a>
+<span class="breadcrumbs__current" aria-current="page">Каталог</span>
+</nav>
+<section class="catalog-layout" aria-label="Каталог и фильтры">
+<aside class="catalog-filters">
+<h2 class="catalog-filters__title">Фильтры</h2>
+<form class="filters-form" action="/catalog" method="get">
+<fieldset class="filters-form__group">
+<legend class="filters-form__legend">Категория</legend>
+<label class="filters-form__label"><input class="filters-form__checkbox" type="checkbox" name="category" value="all" <%= selected.includes('all') ? 'checked' : '' %>> Все товары</label>
+<label class="filters-form__label"><input class="filters-form__checkbox" type="checkbox" name="category" value="popular" <%= selected.includes('popular') ? 'checked' : '' %>> Популярные</label>
+<label class="filters-form__label"><input class="filters-form__checkbox" type="checkbox" name="category" value="new" <%= selected.includes('new') ? 'checked' : '' %>> Новинки</label>
+</fieldset>
+<fieldset class="filters-form__group">
+<legend class="filters-form__legend">Цена</legend>
+<label class="filters-form__label" for="price-from">От</label>
+<input class="filters-form__input" id="price-from" name="price-from" type="number" min="0" placeholder="0" value="<%= priceFrom %>">
+<label class="filters-form__label" for="price-to">До</label>
+<input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" placeholder="5000" value="<%= priceTo %>">
+</fieldset>
+<button class="button button--primary filters-form__button" type="submit">Применить</button>
+</form>
+</aside>
+<section class="catalog-products" aria-labelledby="catalog-products-title">
+<h1 class="catalog-products__title" id="catalog-products-title">Каталог товаров</h1>
+<p class="catalog-products__text">Найдено товаров: <%= products.length %>. Фильтры применяются на сервере.</p>
+<% if (products.length === 0) { %>
+<p class="catalog-products__text">По выбранным фильтрам товары не найдены. Измените условия поиска.</p>
+<% } %>
+<div class="products-grid products-grid--catalog">
+<% products.forEach(function (product) { %>
+<article class="product-card <%= product.modifier %>">
+<h3 class="product-card__title"><a class="product-card__link" href="/products/<%= product.id %>"><%= product.name %></a></h3>
+<p class="product-card__description"><%= product.description %></p>
+<p class="product-card__price">Цена: <%= product.price %> руб.</p>
+<div class="product-card__actions">
+<a class="button button--secondary product-card__button" href="/products/<%= product.id %>">Подробнее</a>
+<a class="button button--primary product-card__button" href="/order?product=<%= product.id %>">Заказать</a>
+</div>
+</article>
+<% }) %>
+</div>
+</section>
+</section>
+<%- include('partials/footer') %>

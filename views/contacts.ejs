@@ -1,0 +1,20 @@
+<%- include('partials/header', { active, title }) %>
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+<a class="breadcrumbs__link" href="/">Главная</a>
+<span class="breadcrumbs__current" aria-current="page">Контакты</span>
+</nav>
+<section class="page-intro">
+<h1 class="page-intro__title">Контакты</h1>
+<p class="page-intro__text">Контактная информация учебного интернет-магазина.</p>
+<ul class="contact-list">
+<li class="contact-list__item">Телефон: <a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+<li class="contact-list__item">E-mail: <a href="mailto:info@example.com">info@example.com</a></li>
+<li class="contact-list__item">Адрес: г. Москва, учебный проект</li>
+</ul>
+</section>
+<section class="section" id="feedback">
+<h2 class="section__title">Обратная связь</h2>
+<p class="section__text">Для отправки заявки используйте форму на странице оформления заказа. Заявка сохраняется на сервере и попадает в общий список.</p>
+<a class="button button--primary" href="/order">Перейти к форме</a>
+</section>
+<%- include('partials/footer') %>

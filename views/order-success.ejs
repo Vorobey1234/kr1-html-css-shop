@@ -1,0 +1,11 @@
+<%- include('partials/header', { active, title }) %>
+<section class="page-intro">
+<h1 class="page-intro__title">Заявка отправлена</h1>
+<p class="page-intro__text">Номер вашей заявки: <%= order.number %>. Мы свяжемся с вами в ближайшее время.</p>
+</section>
+<p class="form-status form-status--success" role="status">Заявка «<%= order.name %>» на товар «<%= order.product %>» сохранена на сервере.</p>
+<div class="order-form__actions">
+<a class="button button--primary" href="/orders">Список заявок</a>
+<a class="button button--secondary" href="/catalog">Вернуться в каталог</a>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,28 @@
+<%- include('partials/header', { active, title }) %>
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+<a class="breadcrumbs__link" href="/">Главная</a>
+<a class="breadcrumbs__link" href="/catalog">Каталог</a>
+<span class="breadcrumbs__current" aria-current="page"><%= product.name %></span>
+</nav>
+<article class="product-detail">
+<div class="product-card <%= product.modifier %>">
+<span class="product-card__badge"><%= product.badge %></span>
+<img class="product-card__image" src="<%= product.image %>" alt="<%= product.alt %>" width="480" height="320">
+<h1 class="product-card__title product-card__title--badged"><%= product.name %></h1>
+<p class="product-card__description"><%= product.detail %></p>
+<p class="product-card__price">Цена: <%= product.price %> руб.</p>
+<a class="button button--primary product-card__button" href="/order?product=<%= product.id %>">Оставить заявку</a>
+</div>
+<table class="product-table">
+<caption class="product-table__caption">Характеристики товара</caption>
+<thead>
+<tr><th class="product-table__cell product-table__cell--heading" scope="col">Характеристика</th><th class="product-table__cell product-table__cell--heading" scope="col">Значение</th></tr>
+</thead>
+<tbody>
+<tr><th class="product-table__cell product-table__cell--heading" scope="row">Категория</th><td class="product-table__cell">Учебный товар</td></tr>
+<tr><th class="product-table__cell product-table__cell--heading" scope="row">Наличие</th><td class="product-table__cell">В наличии</td></tr>
+<tr><th class="product-table__cell product-table__cell--heading" scope="row">Стоимость</th><td class="product-table__cell"><%= product.price %> руб.</td></tr>
+</tbody>
+</table>
+</article>
+<%- include('partials/footer') %>

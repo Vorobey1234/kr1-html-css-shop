@@ -1,0 +1,29 @@
+<%- include('partials/header', { active, title }) %>
+<section class="hero">
+<h1 class="hero__title">Учебный интернет-магазин</h1>
+<p class="hero__description">Это главная страница учебного проекта на Express.js с каталогом товаров и формой заявки.</p>
+<a class="button button--primary" href="#popular">Перейти к товарам</a>
+</section>
+<section class="section section--advantages" id="advantages">
+<h2 class="section__title">Преимущества проекта</h2>
+<ul class="advantages-list">
+<li class="advantages-list__item">страницы собирает сервер на Express.js и EJS;</li>
+<li class="advantages-list__item">форма заявки проверяется и сохраняется на сервере;</li>
+<li class="advantages-list__item">фильтры каталога применяются на сервере;</li>
+<li class="advantages-list__item">данные товаров и заявок доступны через JSON API.</li>
+</ul>
+</section>
+<section class="section section--popular" id="popular">
+<h2 class="section__title">Популярные товары</h2>
+<div class="products-grid">
+<% products.forEach(function (product) { %>
+<article class="product-card <%= product.modifier %>">
+<h3 class="product-card__title"><a class="product-card__link" href="/products/<%= product.id %>"><%= product.name %></a></h3>
+<p class="product-card__description"><%= product.description %></p>
+<p class="product-card__price">Цена: <%= product.price %> руб.</p>
+<a class="button button--primary product-card__button" href="/order?product=<%= product.id %>">Заказать</a>
+</article>
+<% }) %>
+</div>
+</section>
+<%- include('partials/footer') %>

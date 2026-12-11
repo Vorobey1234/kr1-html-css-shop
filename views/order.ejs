@@ -1,0 +1,63 @@
+<%- include('partials/header', { active, title }) %>
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+<a class="breadcrumbs__link" href="/">Главная</a>
+<span class="breadcrumbs__current" aria-current="page">Оформление заявки</span>
+</nav>
+<section class="page-intro">
+<h1 class="page-intro__title">Оформление заявки</h1>
+<p class="page-intro__text">Заполните форму, и мы свяжемся с вами по указанному вопросу. Данные проверяет и сохраняет сервер.</p>
+</section>
+<form class="order-form order-form--page" id="order-form" action="/order" method="post">
+<div class="order-form__field">
+<label class="order-form__label" for="order-name">Имя</label>
+<input class="order-form__input" id="order-name" name="name" type="text" autocomplete="given-name" minlength="2" value="<%= values.name || '' %>" <%= errors.name ? 'aria-invalid="true"' : '' %>>
+<% if (errors.name) { %><p class="order-form__error"><%= errors.name %></p><% } %>
+</div>
+<div class="order-form__field">
+<label class="order-form__label" for="order-email">E-mail</label>
+<input class="order-form__input" id="order-email" name="email" type="email" autocomplete="email" value="<%= values.email || '' %>" <%= errors.email ? 'aria-invalid="true"' : '' %>>
+<% if (errors.email) { %><p class="order-form__error"><%= errors.email %></p><% } %>
+</div>
+<div class="order-form__field">
+<label class="order-form__label" for="order-phone">Телефон</label>
+<input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" value="<%= values.phone || '' %>" <%= errors.phone ? 'aria-invalid="true"' : '' %>>
+<small class="order-form__hint">Формат: +7 (900) 000-00-00</small>
+<% if (errors.phone) { %><p class="order-form__error"><%= errors.phone %></p><% } %>
+</div>
+<div class="order-form__field">
+<label class="order-form__label" for="order-topic">Тема заявки</label>
+<select class="order-form__select" id="order-topic" name="topic" <%= errors.topic ? 'aria-invalid="true"' : '' %>>
+<option value="">Выберите тему</option>
+<option value="product" <%= values.topic === 'product' ? 'selected' : '' %>>Заказ товара</option>
+<option value="consultation" <%= values.topic === 'consultation' ? 'selected' : '' %>>Консультация</option>
+<option value="delivery" <%= values.topic === 'delivery' ? 'selected' : '' %>>Доставка</option>
+</select>
+<% if (errors.topic) { %><p class="order-form__error"><%= errors.topic %></p><% } %>
+</div>
+<div class="order-form__field">
+<label class="order-form__label" for="order-product">Выбранный товар</label>
+<select class="order-form__select" id="order-product" name="product" <%= errors.product ? 'aria-invalid="true"' : '' %>>
+<option value="">Выберите товар</option>
+<% products.forEach(function (product) { %>
+<option value="<%= product.name %>" <%= selectedProduct === product.name ? 'selected' : '' %>><%= product.name %></option>
+<% }) %>
+</select>
+<% if (errors.product) { %><p class="order-form__error"><%= errors.product %></p><% } %>
+</div>
+<div class="order-form__field">
+<label class="order-form__label" for="order-comment">Комментарий</label>
+<textarea class="order-form__textarea" id="order-comment" name="comment" rows="4" placeholder="Укажите дополнительную информацию"><%= values.comment || '' %></textarea>
+</div>
+<div class="order-form__field order-form__field--checkbox">
+<label class="order-form__checkbox-label" for="order-agreement">
+<input class="order-form__checkbox" id="order-agreement" name="agreement" type="checkbox">
+Я согласен на обработку данных
+</label>
+<% if (errors.agreement) { %><p class="order-form__error"><%= errors.agreement %></p><% } %>
+</div>
+<div class="order-form__actions">
+<button class="button button--primary" type="submit">Отправить заявку</button>
+<a class="button button--secondary" href="/catalog">Вернуться в каталог</a>
+</div>
+</form>
+<%- include('partials/footer') %>
