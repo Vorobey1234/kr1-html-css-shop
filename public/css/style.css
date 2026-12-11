@@ -355,6 +355,12 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 }
 .form-status--success { background-color: var(--color-success-bg); }
 
+.order-form__error {
+  margin: 4px 0 0;
+  color: var(--color-danger);
+  font-size: 14px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
