@@ -47,14 +47,21 @@ HTML5, CSS3, JavaScript, Git, GitHub Pages.
 
 ## Просмотр проекта
 
-Версия на Express.js (ветка `express`): установите зависимости и запустите сервер.
+Версия на Express.js (ветка `express`) работает не на GitHub Pages (Pages отдаёт только статику), а запускается из репозитория через GitHub Codespaces:
+
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Vorobey1234/kr1-html-css-shop/tree/express)
+
+1. Нажмите кнопку выше или откройте репозиторий → зелёная кнопка **Code** → вкладка **Codespaces** → **Create codespace on express**.
+2. Дождитесь сборки контейнера и установки зависимостей (автоматически).
+3. В терминале выполните:
 
 ```bash
-npm install
 npm start
 ```
 
-Сайт откроется по адресу http://localhost:3000. Статическая версия из контрольной работы №1 по-прежнему доступна в ветке `main` на GitHub Pages.
+4. Сайт откроется по адресу порта 3000 (всплывающее окно с URL Codespaces).
+
+Статическая версия из контрольной работы №1 по-прежнему доступна в ветке `main` на GitHub Pages: https://vorobey1234.github.io/kr1-html-css-shop/
 
 ## Публикация
 

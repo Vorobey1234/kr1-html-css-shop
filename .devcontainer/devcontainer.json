@@ -1,0 +1,9 @@
+{
+  "name": "kr1-html-css-shop (Express)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22",
+  "postCreateCommand": "npm install",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Сайт магазина", "onAutoForward": "openBrowser" }
+  }
+}
